@@ -3,6 +3,8 @@ const links = [...document.querySelectorAll('[data-subject]')];
 const refresh = document.getElementById('refresh');
 const status = document.getElementById('status');
 const count = document.getElementById('count');
+const downloadLogUrl = 'https://hlglstdtgcodblynicmh.supabase.co/rest/v1/exam_download_logs';
+const supabasePublishableKey = 'sb_publishable_4bbhUwMqPpEkklFOG1GjXA_0PFaUwSO';
 let checking = false;
 function fileUrl(subject) { return new URL(`files/${encodeURIComponent(subject)}.pdf`, document.baseURI).href; }
 function updateLink(link, state) {
@@ -49,7 +51,23 @@ async function checkFiles() {
   refresh.disabled = false;
 }
 links.forEach(link => link.addEventListener('click', event => {
-  if (link.getAttribute('aria-disabled') === 'true') event.preventDefault();
+  if (link.getAttribute('aria-disabled') === 'true') {
+    event.preventDefault();
+    return;
+  }
+
+  fetch(downloadLogUrl, {
+    method: 'POST',
+    headers: {
+      apikey: supabasePublishableKey,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
+    body: JSON.stringify({file_id: `files/${link.dataset.subject}.pdf`}),
+    keepalive: true,
+  }).then(response => {
+    if (!response.ok) console.warn('다운로드 기록 실패', response.status);
+  }).catch(error => console.warn('다운로드 기록 실패', error));
 }));
 const inKakao = /KAKAOTALK/i.test(navigator.userAgent);
 document.getElementById('kakao-notice').hidden = !inKakao;
