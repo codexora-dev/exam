@@ -3,3 +3,5 @@
 .intro{display:flex;align-items:center;justify-content:space-between;gap:36px}.intro-copy{min-width:0}.quote{max-width:330px;border-left:2px solid #bfd0c5;padding:10px 0 10px 25px;margin:20px 0 0}.quote-label{font-size:12px;letter-spacing:1px;font-weight:600;color:#688373}.quote blockquote{margin:18px 0 14px;font-size:23px;font-weight:600;line-height:1.65;letter-spacing:-.9px;color:#3d6250}.quote p{font-size:13px;line-height:1.7;color:#84938a;margin:0}@media(max-width:850px){.intro{display:block}.quote{max-width:none;margin-top:30px;padding:3px 0 3px 20px}.quote blockquote{font-size:19px;margin:10px 0}.quote blockquote br{display:none}}
 
 .ai-notice{margin:0 0 24px;font-size:14px;line-height:1.8;color:#64736c;text-align:center}
+
+.wellbeing{margin:-26px 0 28px;padding:23px 25px;background:#fff;border:1px solid #dbe3de;border-radius:12px}.wellbeing h2{margin:0 0 10px;font-size:16px;color:#355448;letter-spacing:-.4px}.wellbeing p{margin:0;font-size:14px;line-height:1.9;color:#64736c}@media(max-width:640px){.wellbeing{margin-top:-10px;padding:20px}}
