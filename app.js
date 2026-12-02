@@ -1,6 +1,6 @@
 'use strict';
 
-const repository = { owner: 'KMJ907', name: 'exam', branch: 'main' };
+const repository = { owner: 'codexora-dev', name: 'exam', branch: 'main' };
 const buttons = [...document.querySelectorAll('[data-subject]')];
 const refresh = document.getElementById('refresh');
 const status = document.getElementById('status');
